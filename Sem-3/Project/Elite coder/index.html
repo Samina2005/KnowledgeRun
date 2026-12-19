@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Card Showcase | Interactive Developer Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/code.png">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="main-title">
+                    <span class="title-gradient">Community Card</span>
+                    <span class="title-underline">Showcase</span>
+                </h1>
+                <p class="subtitle">Where Developers Shine Together ✨</p>
+                
+                <div class="stats-bar">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span id="contributorCount">150+</span>
+                        <p>Contributors</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>45+</span>
+                        <p>Countries</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-code-branch"></i>
+                        <span>120+</span>
+                        <p>First PRs</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-heart"></i>
+                        <span>100%</span>
+                        <p>Open Source</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Controls -->
+                <div class="controls">
+                    <div class="view-toggle">
+                        <button id="gridView" class="view-btn active">
+                            <i class="fas fa-th-large"></i> Grid
+                        </button>
+                        <button id="listView" class="view-btn">
+                            <i class="fas fa-list"></i> List
+                        </button>
+                    </div>
+                    
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search contributors...">
+                            <button id="clearSearch" class="clear-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="sort-dropdown">
+                            <select id="sortSelect">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="name">Name (A-Z)</option>
+                                <option value="random">Random</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Preview Section -->
+    <section class="preview-section">
+        <div class="container">
+            <h2 class="section-title">Live Card Preview</h2>
+            <div class="preview-container">
+                <div class="preview-card" id="previewCard">
+                    <div class="preview-header">
+                        <img src="images/placeholder.jpg" alt="Preview" id="previewImage" class="preview-img">
+                        <div class="badge">✨ Preview</div>
+                    </div>
+                    <div class="preview-body">
+                        <h3 id="previewName">Your Name Here</h3>
+                        <p id="previewRole" class="role-preview">Your Role</p>
+                        <p id="previewQuote" class="quote-preview">"Your message will appear here"</p>
+                        <div class="skills-preview" id="previewSkills">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="preview-footer">
+                        <button class="github-btn-preview">
+                            <i class="fab fa-github"></i> GitHub Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="preview-form">
+                    <h3>Customize Your Card</h3>
+                    <div class="form-group">
+                        <label for="nameInput">Name</label>
+                        <input type="text" id="nameInput" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="roleInput">Role</label>
+                        <input type="text" id="roleInput" placeholder="e.g., Frontend Developer">
+                    </div>
+                    <div class="form-group">
+                        <label for="quoteInput">Quote/Message</label>
+                        <textarea id="quoteInput" placeholder="Enter your message..." rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Theme Color</label>
+                        <div class="color-picker">
+                            <button class="color-option" data-color="#3a86ff" style="background-color: #3a86ff;"></button>
+                            <button class="color-option" data-color="#8338ec" style="background-color: #8338ec;"></button>
+                            <button class="color-option" data-color="#ff006e" style="background-color: #ff006e;"></button>
+                            <button class="color-option" data-color="#fb5607" style="background-color: #fb5607;"></button>
+                            <button class="color-option" data-color="#38b000" style="background-color: #38b000;"></button>
+                        </div>
+                    </div>
+                    <button id="copyCodeBtn" class="copy-btn">
+                        <i class="fas fa-copy"></i> Copy HTML Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Gallery Section -->
+    <main class="cards-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Contributors</h2>
+                <div class="view-info">
+                    <span id="cardCount">12 cards loaded</span>
+                    <button id="shuffleBtn" class="shuffle-btn">
+                        <i class="fas fa-random"></i> Shuffle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards Container -->
+            <div class="cards-container" id="cardsContainer">
+                <!-- Card Template -->
+                <div class="card" data-name="Jane Smith" data-role="Full Stack Developer" data-date="2024-01-15">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-header">
+                                <div class="avatar-container">
+                                    <img src="images/placeholder.jpg" alt="Jane Smith" class="profile-img">
+                                    <div class="online-dot"></div>
+                                </div>
+                                <div class="badge">🌟 Featured</div>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="name">Jane Smith</h2>
+                                <p class="role">Full Stack Developer</p>
+                                <p class="quote">"Building the web one commit at a time"</p>
+                                
+                                <div class="skills">
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">TypeScript</span>
+                                </div>
+                                
+                                <div class="stats">
+                                    <div class="stat-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>42</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-code-branch"></i>
+                                        <span>18</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-heart"></i>
+                                        <span>56</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="social-links">
+                                    <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+                                    <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="social-btn"><i class="fab fa-linkedin"></i></a>
+                                </div>
+                                <a href="https://github.com/janesmith" class="card-btn" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Visit Profile
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>About Jane</h3>
+                            <p>Passionate about open source and web development. Always learning and sharing knowledge with the community.</p>
+                            <div class="achievements">
+                                <span class="achievement-badge">🎯 First PR 2023</span>
+                                <span class="achievement-badge">🏆 Contributor</span>
+                                <span class="achievement-badge">🚀 Innovator</span>
+                            </div>
+                            <button class="flip-back-btn">
+                                <i class="fas fa-undo"></i> Flip Back
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 👇 CONTRIBUTORS: START COPYING FROM HERE 👇 -->
+                
+                <!-- Template for New Contributors -->
+                <div class="card new-contributor" data-name="Your Name" data-role="Your Role" data-date="2024-01-20">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-header">
+                                <div class="avatar-container">
+                                    <!-- Change image path to your image -->
+                                    <img src="images/your-username.jpg" alt="Your Name" class="profile-img">
+                                    <div class="online-dot"></div>
+                                </div>
+                                <div class="badge new-badge">✨ New</div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Change name, role, and quote -->
+                                <h2 class="name">Your Name</h2>
+                                <p class="role">Your Role (e.g., Frontend Developer)</p>
+                                <p class="quote">"Your inspiring quote or message here!"</p>
+                                
+                                <!-- Add your skills (optional) -->
+                                <div class="skills">
+                                    <span class="skill-tag">HTML</span>
+                                    <span class="skill-tag">CSS</span>
+                                    <span class="skill-tag">JavaScript</span>
+                                </div>
+                                
+                                <!-- Stats (optional) -->
+                                <div class="stats">
+                                    <div class="stat-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>5</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-code-branch"></i>
+                                        <span>1</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <i class="fas fa-heart"></i>
+                                        <span>10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="social-links">
+                                    <!-- Add your social links (optional) -->
+                                    <a href="https://github.com/yourusername" class="social-btn" target="_blank"><i class="fab fa-github"></i></a>
+                                    <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="social-btn"><i class="fab fa-linkedin"></i></a>
+                                </div>
+                                <!-- Change GitHub link -->
+                                <a href="https://github.com/yourusername" class="card-btn" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Visit GitHub
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3>About You</h3>
+                            <p>Add a fun fact or more information about yourself here. This appears when the card is flipped!</p>
+                            <div class="achievements">
+                                <span class="achievement-badge">🎉 First Contribution</span>
+                                <span class="achievement-badge">🌱 Beginner</span>
+                                <!-- Add more badges if you want -->
+                            </div>
+                            <button class="flip-back-btn">
+                                <i class="fas fa-undo"></i> Flip Back
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 👆 CONTRIBUTORS: STOP COPYING HERE 👆 -->
+
+                <!-- Add more cards here following the template above -->
+                
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button id="loadMoreBtn" class="load-more-btn">
+                    <i class="fas fa-plus"></i> Load More Contributors
+                </button>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contribution Guide Section -->
+    <section class="guide-section">
+        <div class="container">
+            <h2 class="section-title">How to Add Your Card</h2>
+            <div class="guide-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-image step-icon"></i>
+                    <h3>Prepare Image</h3>
+                    <p>Square image (1:1 ratio), under 500KB, named as username.jpg</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-code step-icon"></i>
+                    <h3>Copy Template</h3>
+                    <p>Copy the template code and paste it in the cards container</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-edit step-icon"></i>
+                    <h3>Customize</h3>
+                    <p>Update name, role, quote, and links with your information</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-paper-plane step-icon"></i>
+                    <h3>Submit PR</h3>
+                    <p>Commit, push, and create a Pull Request to join the showcase!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Community Card Showcase</h3>
+                    <p>A global gallery of amazing developers</p>
+                    <div class="footer-stats">
+                        <span>Made with <i class="fas fa-heart" style="color: #ff4757;"></i> by contributors worldwide</span>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="https://github.com/Jayanta2004/dev-card-showcase">GitHub Repository</a>
+                    <a href="#">Contribution Guide</a>
+                    <a href="#">Code of Conduct</a>
+                    <a href="#">License</a>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <button id="themeToggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Community Card Showcase. Open Source under MIT License.</p>
+                <p class="footer-note">Every contribution makes this community stronger 💪</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle toast-icon"></i>
+            <span class="toast-message">Code copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button id="fab" class="fab">
+        <i class="fas fa-plus"></i>
+        <span class="fab-tooltip">Add Your Card</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

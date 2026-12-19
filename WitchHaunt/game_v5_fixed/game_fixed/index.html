@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KnowledgeRun — Game-Based Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --brand:#5b6af0;--brand2:#7c3aed;--accent:#06d6a0;
+      --ink:#0d0f14;--r:14px;--r-lg:22px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#0d0f14;color:#e2e8f0;min-height:100vh;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity:.025}
+    .mesh{position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:radial-gradient(ellipse 60% 50% at 20% 20%,rgba(91,106,240,.22) 0%,transparent 70%),
+                 radial-gradient(ellipse 50% 40% at 80% 80%,rgba(124,58,237,.18) 0%,transparent 70%),
+                 radial-gradient(ellipse 40% 60% at 60% 10%,rgba(6,214,160,.10) 0%,transparent 60%),
+                 #0d0f14}
+    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+      padding:0 48px;height:68px;background:rgba(13,15,20,.88);
+      backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;
+      font-size:22px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.3px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+    .nav-btn{padding:9px 22px;border-radius:8px;background:var(--brand);color:#fff;border:none;
+      font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;
+      text-decoration:none;display:inline-block;transition:all .2s}
+    .nav-btn:hover{background:#4a59e0;transform:translateY(-1px)}
+    .hero{position:relative;z-index:1;min-height:calc(100vh - 68px);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:80px 24px 100px;text-align:center}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;
+      border-radius:50px;border:1px solid rgba(91,106,240,.4);background:rgba(91,106,240,.1);
+      font-size:13px;font-weight:600;color:#a5b0ff;margin-bottom:32px;
+      animation:fadein .6s ease both}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);
+      box-shadow:0 0 8px var(--accent);animation:blink 1.8s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    .hero-title{font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,88px);
+      font-weight:800;line-height:1.0;letter-spacing:-2px;color:#fff;margin-bottom:8px;
+      animation:fadein .7s .1s ease both}
+    .hero-title .grad{background:linear-gradient(135deg,#7c8fff,var(--accent));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-sub{font-size:clamp(16px,2vw,20px);color:#94a3b8;font-weight:500;
+      max-width:520px;line-height:1.6;margin:0 auto 48px;animation:fadein .7s .2s ease both}
+    @keyframes fadein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadein .7s .3s ease both}
+    .cta-primary{display:inline-flex;align-items:center;gap:8px;padding:15px 34px;
+      border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+      color:#fff;font-weight:700;font-size:16px;border:none;cursor:pointer;
+      text-decoration:none;transition:all .25s;box-shadow:0 8px 28px rgba(91,106,240,.4)}
+    .cta-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(91,106,240,.5)}
+    .cta-secondary{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;
+      border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+      color:#e2e8f0;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:all .25s}
+    .cta-secondary:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+    .stats-strip{position:relative;z-index:1;display:flex;justify-content:center;
+      border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,.02);padding:28px 48px;animation:fadein .7s .5s ease both}
+    .stat-item{flex:1;max-width:200px;text-align:center;padding:0 24px;
+      border-right:1px solid rgba(255,255,255,.06)}
+    .stat-item:last-child{border-right:none}
+    .stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;
+      background:linear-gradient(135deg,#fff,var(--accent));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1}
+    .stat-lbl{font-size:12px;color:#64748b;font-weight:600;letter-spacing:.5px;
+      text-transform:uppercase;margin-top:5px;display:block}
+    .section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 24px}
+    .section-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+      color:var(--brand);margin-bottom:14px;display:block}
+    .section-heading{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,42px);
+      font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.15;margin-bottom:48px}
+    .section-heading span{color:#475569}
+    .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--r-lg);padding:32px;transition:all .3s;position:relative;
+      overflow:hidden;text-decoration:none;display:block;color:inherit}
+    .card::before{content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(91,106,240,.08),transparent);
+      opacity:0;transition:opacity .3s}
+    .card:hover{border-color:rgba(91,106,240,.4);transform:translateY(-4px);
+      box-shadow:0 20px 48px rgba(0,0,0,.4)}
+    .card:hover::before{opacity:1}
+    .card-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#64748b;
+      letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+    .card-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+      justify-content:center;font-size:24px;margin-bottom:18px}
+    .icon-blue{background:rgba(91,106,240,.15);border:1px solid rgba(91,106,240,.25)}
+    .icon-green{background:rgba(6,214,160,.12);border:1px solid rgba(6,214,160,.2)}
+    .icon-purple{background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.25)}
+    .card-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;
+      margin-bottom:10px;letter-spacing:-.3px}
+    .card-desc{font-size:14px;color:#64748b;line-height:1.65;margin-bottom:24px}
+    .card-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;
+      font-weight:700;color:var(--brand);text-decoration:none;transition:gap .2s}
+    .card:hover .card-link{gap:10px}
+    .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .feat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+      border-radius:var(--r);padding:20px;transition:all .25s}
+    .feat:hover{background:rgba(91,106,240,.07);border-color:rgba(91,106,240,.2)}
+    .feat-icon{font-size:24px;margin-bottom:12px;display:block}
+    .feat-name{font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:4px}
+    .feat-sub{font-size:12px;color:#64748b;line-height:1.5}
+    footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.06);
+      padding:28px 48px;display:flex;align-items:center;justify-content:space-between;
+      font-size:13px;color:#334155}
+    .footer-brand{font-weight:700;color:#475569}
+    @media(max-width:768px){
+      nav{padding:0 20px}.cards-grid{grid-template-columns:1fr}
+      .feat-grid{grid-template-columns:repeat(2,1fr)}
+      .stats-strip{padding:20px;flex-wrap:wrap}
+      footer{flex-direction:column;gap:8px;text-align:center;padding:20px}
+    }
+  </style>
+</head>
+<body>
+<div class="mesh"></div>
+<nav>
+  <a href="#" class="nav-brand"><span class="dot"></span> KnowledgeRun</a>
+  <a href="QuizPlatform_Teacher.html" class="nav-btn">Open Dashboard →</a>
+</nav>
+<div class="hero">
+  <div class="hero-badge"><span class="pulse"></span> Game-Based Learning Platform</div>
+  <h1 class="hero-title">Make Every Quiz<br><span class="grad">Feel Like a Game</span></h1>
+  <p class="hero-sub">Teachers create quizzes in minutes. Students run, jump and answer questions in a fun themed world. Real learning, zero boredom.</p>
+  <div class="hero-cta">
+    <a href="QuizPlatform_Teacher.html" class="cta-primary">🎓 Teacher Dashboard</a>
+    <a href="QUICKSTART.html" class="cta-secondary">📖 Quick Start Guide</a>
+  </div>
+</div>
+<div class="stats-strip">
+  <div class="stat-item"><span class="stat-num">9</span><span class="stat-lbl">Game Themes</span></div>
+  <div class="stat-item"><span class="stat-num">∞</span><span class="stat-lbl">Quizzes</span></div>
+  <div class="stat-item"><span class="stat-num">AI</span><span class="stat-lbl">Powered</span></div>
+  <div class="stat-item"><span class="stat-num">0s</span><span class="stat-lbl">Setup Time</span></div>
+</div>
+<div class="section">
+  <span class="section-label">Get Started</span>
+  <h2 class="section-heading">Everything you need <span>in one place</span></h2>
+  <div class="cards-grid">
+    <a href="QuizPlatform_Teacher.html" class="card">
+      <div class="card-num">01 — Teacher</div>
+      <div class="card-icon icon-blue">🎓</div>
+      <div class="card-title">Teacher Dashboard</div>
+      <div class="card-desc">Create quizzes, generate questions with AI, share links with students and track every result live.</div>
+      <span class="card-link">Open Dashboard →</span>
+    </a>
+    <a href="QUICKSTART.html" class="card">
+      <div class="card-num">02 — Setup</div>
+      <div class="card-icon icon-green">🚀</div>
+      <div class="card-title">Quick Start</div>
+      <div class="card-desc">Get up and running in under 5 minutes. Step-by-step guide from quiz creation to sharing.</div>
+      <span class="card-link">Read Guide →</span>
+    </a>
+    <a href="README.md" target="_blank" class="card">
+      <div class="card-num">03 — Docs</div>
+      <div class="card-icon icon-purple">📖</div>
+      <div class="card-title">Documentation</div>
+      <div class="card-desc">Complete technical reference for all features, API integration and classroom configuration.</div>
+      <span class="card-link">Read Docs →</span>
+    </a>
+  </div>
+</div>
+<div class="section" style="padding-top:0">
+  <span class="section-label">Features</span>
+  <h2 class="section-heading">Built for the <span>modern classroom</span></h2>
+  <div class="feat-grid">
+    <div class="feat"><span class="feat-icon">🤖</span><div class="feat-name">AI Generation</div><div class="feat-sub">Claude + Gemini create grade-appropriate questions instantly</div></div>
+    <div class="feat"><span class="feat-icon">🎮</span><div class="feat-name">9 Themed Worlds</div><div class="feat-sub">Jungle, Space, Ocean, Castle, Volcano and more</div></div>
+    <div class="feat"><span class="feat-icon">🐱</span><div class="feat-name">Costume Cat</div><div class="feat-sub">Same cute cat, different outfit in every world</div></div>
+    <div class="feat"><span class="feat-icon">🔗</span><div class="feat-name">One-Click Share</div><div class="feat-sub">Shareable link students open directly in browser</div></div>
+    <div class="feat"><span class="feat-icon">⏱️</span><div class="feat-name">Smart Timer</div><div class="feat-sub">Circular countdown with urgency animation</div></div>
+    <div class="feat"><span class="feat-icon">❤️</span><div class="feat-name">Lives System</div><div class="feat-sub">3 hearts per game keeps kids focused</div></div>
+    <div class="feat"><span class="feat-icon">📊</span><div class="feat-name">Live Results</div><div class="feat-sub">Scores go straight to teacher dashboard</div></div>
+    <div class="feat"><span class="feat-icon">⚡</span><div class="feat-name">Speed Boost</div><div class="feat-sub">Students can speed up for extra challenge</div></div>
+  </div>
+</div>
+<footer>
+  <span class="footer-brand">KnowledgeRun v2.0</span>
+  <span>Educational Platform · June 2026</span>
+</footer>
+</body>
+</html>

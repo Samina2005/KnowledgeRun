@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Directory | AlumniConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation (Same as index.html) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Alumni<span class="logo-highlight">Connect</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="directory.html" class="active"><i class="fas fa-users"></i> Directory</a>
+                <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+                <a href="jobs.html"><i class="fas fa-briefcase"></i> Jobs</a>
+                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <div class="user-dropdown">
+                    <img src="https://ui-avatars.com/api/?name=Your+Name&background=4F46E5&color=fff" alt="User" class="user-avatar">
+                    <div class="dropdown-content">
+                        <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Directory Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Alumni Directory</h1>
+            <p>Connect with 10,000+ alumni across industries and locations</p>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="search-alumni" placeholder="Search alumni by name, company, skills, or batch...">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Quick Filters -->
+            <div class="quick-filters">
+                <h4>Filter by:</h4>
+                <div class="filter-chips">
+                    <button class="filter-chip active" data-filter="all">All</button>
+                    <button class="filter-chip" data-filter="batch-2020">Batch 2020</button>
+                    <button class="filter-chip" data-filter="tech">Technology</button>
+                    <button class="filter-chip" data-filter="business">Business</button>
+                    <button class="filter-chip" data-filter="engineering">Engineering</button>
+                    <button class="filter-chip" data-filter="usa">USA</button>
+                    <button class="filter-chip" data-filter="india">India</button>
+                </div>
+            </div>
+
+            <!-- Advanced Filters -->
+            <div class="advanced-filters">
+                <button class="btn btn-secondary" id="toggle-filters">
+                    <i class="fas fa-filter"></i> Advanced Filters
+                </button>
+                
+                <div class="filter-grid" id="advanced-filters" style="display: none;">
+                    <div class="form-group">
+                        <label for="filter-batch">Batch Year</label>
+                        <select id="filter-batch" class="form-control">
+                            <option value="">Any</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filter-degree">Degree</label>
+                        <select id="filter-degree" class="form-control">
+                            <option value="">Any</option>
+                            <option value="cs">Computer Science</option>
+                            <option value="business">Business Administration</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="science">Science</option>
+                            <option value="arts">Arts</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filter-location">Location</label>
+                        <input type="text" id="filter-location" class="form-control" placeholder="City or Country">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filter-company">Company</label>
+                        <input type="text" id="filter-company" class="form-control" placeholder="Company name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-primary" id="apply-filters">Apply Filters</button>
+                        <button class="btn btn-secondary" id="reset-filters">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Grid -->
+    <section class="alumni-directory">
+        <div class="container">
+            <div class="directory-header">
+                <h2 id="alumni-count-display">Showing 5 Alumni</h2>
+                <div class="view-controls">
+                    <button class="view-btn active" data-view="grid"><i class="fas fa-th-large"></i></button>
+                    <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                    <select class="sort-select">
+                        <option value="recent">Most Recent</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="batch">Batch Year</option>
+                        <option value="company">Company</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="alumni-container" id="alumni-container">
+                <!-- Alumni cards will be loaded here -->
+            </div>
+            
+            <div class="pagination">
+                <button class="btn btn-secondary" disabled>Previous</button>
+                <span>Page 1 of 1</span>
+                <button class="btn btn-secondary" disabled>Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Alumni<span class="logo-highlight">Connect</span></span>
+                    </div>
+                    <p>Connecting alumni worldwide since 2024</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="directory.html">Alumni Directory</a>
+                    <a href="events.html">Events Calendar</a>
+                    <a href="jobs.html">Job Board</a>
+                    <a href="dashboard.html">My Dashboard</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Mentorship Program</a>
+                    <a href="#">Career Services</a>
+                    <a href="#">Donate</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> alumni@university.edu</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AlumniConnect Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

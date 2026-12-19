@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KnowledgeRun - Quick Start Guide</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 36px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      color: #764ba2;
+      font-size: 24px;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .step {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+
+    .step-number {
+      background: #667eea;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: #764ba2;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .step-content {
+      color: #555;
+      margin-left: 40px;
+      line-height: 1.6;
+    }
+
+    .code-block {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+      border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .highlight {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+      color: #856404;
+    }
+
+    .success {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+      color: #155724;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-left: 40px;
+    }
+
+    .checklist li {
+      padding: 8px 0;
+      color: #555;
+    }
+
+    .checklist li:before {
+      content: "✓ ";
+      color: #28a745;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .table th {
+      background: #f0f0f0;
+      padding: 12px;
+      text-align: left;
+      border-bottom: 2px solid #ddd;
+      font-weight: 600;
+    }
+
+    .table td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .table tr:hover {
+      background: #f9f9f9;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .feature-card {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .feature-card-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card-title {
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .feature-card-desc {
+      font-size: 12px;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 KnowledgeRun - Quick Start Guide</h1>
+    <p class="subtitle">Get your classroom quiz gaming in 5 minutes!</p>
+
+    <!-- Getting Started -->
+    <div class="section">
+      <div class="section-title">🚀 Getting Started</div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">1</span>
+          <span class="step-title">Download & Prepare</span>
+        </div>
+        <div class="step-content">
+          You already have KnowledgeRun! These files should be in your folder:
+          <ul class="checklist">
+            <li>QuizPlatform_Teacher.html - Teacher Dashboard</li>
+            <li>KnowledgeRun_Student.html - Student Game</li>
+            <li>QuizData.js - Data Layer</li>
+            <li>QuizAI.js - AI Integration</li>
+            <li>Config.js - Configuration</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">2</span>
+          <span class="step-title">Get Claude API Key (Optional but Recommended)</span>
+        </div>
+        <div class="step-content">
+          To use AI question generation:
+          <ol style="margin-left: 20px; margin-top: 10px;">
+            <li>Go to <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></li>
+            <li>Sign up or log in</li>
+            <li>Create API key in Settings</li>
+            <li>Copy your key (looks like: <code>sk-ant-...</code>)</li>
+          </ol>
+          <div class="highlight">
+            <strong>Free Tier:</strong> Get ~3,000 free API calls/month - perfect for testing!
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">3</span>
+          <span class="step-title">Open Teacher Dashboard</span>
+        </div>
+        <div class="step-content">
+          <p>Open <strong>QuizPlatform_Teacher.html</strong> in your web browser.</p>
+          <p style="margin-top: 10px;">First time? Click ⚙️ Settings and paste your Claude API key.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Quiz -->
+    <div class="section">
+      <div class="section-title">✏️ Create Your First Quiz</div>
+
+      <div class="highlight">
+        <strong>Choose Your Path:</strong>
+        <br>Path A: AI Generates Questions (Fast! 30 seconds)
+        <br>Path B: Manually Type Questions (Complete Control)
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">A</span>
+          <span class="step-title">Path A: AI Question Generation (Recommended)</span>
+        </div>
+        <div class="step-content">
+          <strong>1. Fill Quiz Info:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Title: "Solar System Quiz - Grade 4"</li>
+            <li>Subject: "Science"</li>
+            <li>Theme: "Space Galaxy" (or Rotating)</li>
+            <li>Time per Question: 20 seconds</li>
+          </ul>
+
+          <strong style="display: block; margin-top: 15px;">2. Use AI Generator:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Topic: "Solar System"</li>
+            <li>Grade: "Grade 3-4"</li>
+            <li>Questions: 10</li>
+          </ul>
+
+          <strong style="display: block; margin-top: 15px;">3. Click "✨ Generate Questions with AI"</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Wait 5-10 seconds</li>
+            <li>Review the generated questions</li>
+            <li>Click "✅ Add All AI Questions"</li>
+            <li>Click "✅ Create Quiz"</li>
+          </ul>
+
+          <div class="success" style="margin-top: 15px;">
+            ✓ Quiz created! Now share the link with students.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">B</span>
+          <span class="step-title">Path B: Manually Add Questions</span>
+        </div>
+        <div class="step-content">
+          <strong>1. Fill Quiz Info (same as Path A)</strong>
+
+          <strong style="display: block; margin-top: 15px;">2. Add Questions Manually:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Click "+ Add Question"</li>
+            <li>Type question text</li>
+            <li>Type 4 options (A, B, C, D)</li>
+            <li>Select the correct option with radio button</li>
+            <li>Repeat for each question</li>
+          </ul>
+
+          <strong style="display: block; margin-top: 15px;">3. Create Quiz</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Click "✅ Create Quiz"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Share with Students -->
+    <div class="section">
+      <div class="section-title">📋 Share Quiz with Students</div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">1</span>
+          <span class="step-title">Get Shareable Link</span>
+        </div>
+        <div class="step-content">
+          <ol style="margin-left: 20px;">
+            <li>Go to "📚 My Quizzes" tab</li>
+            <li>Find your quiz card</li>
+            <li>Click "📋 Share" button</li>
+            <li>Copy the link</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">2</span>
+          <span class="step-title">Share Via Your Preferred Method</span>
+        </div>
+        <div class="step-content">
+          <table class="table">
+            <tr>
+              <td>📱 WhatsApp</td>
+              <td>Paste link in chat or create group message</td>
+            </tr>
+            <tr>
+              <td>📧 Email</td>
+              <td>Send link to student emails</td>
+            </tr>
+            <tr>
+              <td>👨‍💻 Google Classroom</td>
+              <td>Paste link in assignment or post</td>
+            </tr>
+            <tr>
+              <td>🖥️ Your Website</td>
+              <td>Embed link on class webpage</td>
+            </tr>
+            <tr>
+              <td>📊 LMS</td>
+              <td>Use in Moodle, Canvas, Blackboard</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">3</span>
+          <span class="step-title">Students Open Link & Play</span>
+        </div>
+        <div class="step-content">
+          When students open the link:
+          <ol style="margin-left: 20px; margin-top: 10px;">
+            <li>They see quiz info (title, subject, etc.)</li>
+            <li>Enter their name</li>
+            <li>Click "🚀 Let's Play!"</li>
+            <li>Play the game!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- How Students Play -->
+    <div class="section">
+      <div class="section-title">🎮 How Students Play the Quiz</div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-card-icon">🏃</div>
+          <div class="feature-card-title">Top Half</div>
+          <div class="feature-card-desc">Running game with jumping character</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">❓</div>
+          <div class="feature-card-title">Bottom Half</div>
+          <div class="feature-card-desc">Quiz question with 4 options</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">⏱️</div>
+          <div class="feature-card-title">Timer</div>
+          <div class="feature-card-desc">Counts down per question</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">❤️</div>
+          <div class="feature-card-title">Lives System</div>
+          <div class="feature-card-desc">Start with 3, lose on wrong/timeout</div>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <strong>Game Controls:</strong>
+        <br>🖥️ Desktop: Spacebar or ↑ Arrow to jump
+        <br>📱 Mobile: Tap screen to jump
+        <br>🖱️ Answer: Click/tap the option
+      </div>
+
+      <strong style="display: block; margin-top: 20px;">Example Quiz Walkthrough:</strong>
+      <div class="code-block">
+1. Student enters name → "Alex"
+2. Quiz starts: "What is 2+2?"
+3. Alex sees options: A) 3  B) 4  C) 5  D) 6
+4. Character jumping on screen to dodging obstacles
+5. Alex clicks B) 4 → ✅ Correct! +1 point, confetti!
+6. Next question appears...
+7. After all questions → Results screen with stars ⭐⭐⭐
+      </div>
+    </div>
+
+    <!-- View Results -->
+    <div class="section">
+      <div class="section-title">📊 View Student Results</div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">1</span>
+          <span class="step-title">Go to Results Tab</span>
+        </div>
+        <div class="step-content">
+          In Teacher Dashboard: Click "📊 Results" tab
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">2</span>
+          <span class="step-title">Filter by Quiz (Optional)</span>
+        </div>
+        <div class="step-content">
+          Choose a specific quiz to see results for just that quiz
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-number">3</span>
+          <span class="step-title">View Leaderboard</span>
+        </div>
+        <div class="step-content">
+          <strong>See:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>🥇 Rank (gold/silver/bronze medals)</li>
+            <li>Student names</li>
+            <li>Scores with color coding</li>
+            <li>Time taken</li>
+            <li>Date completed</li>
+          </ul>
+
+          <strong style="display: block; margin-top: 15px;">Color Coding:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>🟢 Green: 80% or higher (Excellent!)</li>
+            <li>🟡 Orange: 50-79% (Good!)</li>
+            <li>🔴 Red: Below 50% (Keep trying!)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Overview -->
+    <div class="section">
+      <div class="section-title">✨ Key Features</div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>What It Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🤖 AI Questions</td>
+            <td>Generate 5-15 questions in seconds from a topic</td>
+          </tr>
+          <tr>
+            <td>🎨 4 Themes</td>
+            <td>Rotating themes keep kids engaged (Cartoon, Space, Jungle, Cat)</td>
+          </tr>
+          <tr>
+            <td>❤️ Lives System</td>
+            <td>3 lives per game - lose on wrong answers</td>
+          </tr>
+          <tr>
+            <td>⏱️ Smart Timer</td>
+            <td>Customizable time per question (10-45 seconds)</td>
+          </tr>
+          <tr>
+            <td>🏆 Leaderboard</td>
+            <td>Ranked results with medals and color-coded scores</td>
+          </tr>
+          <tr>
+            <td>⭐ Stars Rating</td>
+            <td>3-star system based on percentage score</td>
+          </tr>
+          <tr>
+            <td>📱 Mobile Friendly</td>
+            <td>Works on any device, browser, or tablet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Troubleshooting -->
+    <div class="section">
+      <div class="section-title">🆘 Troubleshooting</div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-title">Q: "Claude API Key not set" error</span>
+        </div>
+        <div class="step-content">
+          <strong>Solution:</strong>
+          <ol style="margin-left: 20px; margin-top: 10px;">
+            <li>Click ⚙️ Settings in Teacher Dashboard</li>
+            <li>Paste your Claude API key</li>
+            <li>Click "Save Settings"</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-title">Q: Quiz link doesn't work</span>
+        </div>
+        <div class="step-content">
+          <strong>Solutions:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Copy the full link (not just part of it)</li>
+            <li>Make sure both HTML files are in same folder</li>
+            <li>Try a different browser</li>
+            <li>Clear browser cache</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-title">Q: Questions don't generate from AI</span>
+        </div>
+        <div class="step-content">
+          <strong>Solutions:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Check API key is correct</li>
+            <li>Verify you have credits on Claude console</li>
+            <li>Try simpler topic first (e.g., "Animals")</li>
+            <li>Wait a few seconds for generation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div style="margin-bottom: 10px;">
+          <span class="step-title">Q: Game canvas not displaying</span>
+        </div>
+        <div class="step-content">
+          <strong>Solutions:</strong>
+          <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Refresh the page</li>
+            <li>Check browser console (F12) for errors</li>
+            <li>Ensure JavaScript is enabled</li>
+            <li>Try different browser</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="section" style="text-align: center; background: #f8f9fa; padding: 30px; border-radius: 10px;">
+      <h3 style="margin-bottom: 20px; color: #667eea;">Ready to Get Started?</h3>
+      <div class="button-group">
+        <a href="QuizPlatform_Teacher.html" class="btn btn-primary">👨‍🏫 Open Teacher Dashboard</a>
+        <a href="README.md" class="btn btn-secondary" target="_blank">📖 Full Documentation</a>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; color: #999; font-size: 12px;">
+      <p>KnowledgeRun v1.0 • Created June 2026 • For Educational Use</p>
+    </div>
+  </div>
+</body>
+</html>

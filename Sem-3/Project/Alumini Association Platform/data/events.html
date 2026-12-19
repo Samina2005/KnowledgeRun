@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | AlumniConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation (Same as index.html) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Alumni<span class="logo-highlight">Connect</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="directory.html"><i class="fas fa-users"></i> Directory</a>
+                <a href="events.html" class="active"><i class="fas fa-calendar-alt"></i> Events</a>
+                <a href="jobs.html"><i class="fas fa-briefcase"></i> Jobs</a>
+                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <div class="user-dropdown">
+                    <img src="https://ui-avatars.com/api/?name=Your+Name&background=4F46E5&color=fff" alt="User" class="user-avatar">
+                    <div class="dropdown-content">
+                        <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Events Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Events Calendar</h1>
+            <p>Connect, learn, and network with alumni events worldwide</p>
+            <button class="btn btn-primary" id="create-event-btn">
+                <i class="fas fa-plus"></i> Create Event
+            </button>
+        </div>
+    </section>
+
+    <!-- Events Content -->
+    <section class="events-page">
+        <div class="container">
+            <div class="events-layout">
+                <!-- Event Categories -->
+                <aside class="events-sidebar">
+                    <div class="event-categories">
+                        <h3>Categories</h3>
+                        <div class="category-list">
+                            <a href="#" class="category active" data-category="all">
+                                <i class="fas fa-calendar"></i> All Events
+                                <span class="count">10</span>
+                            </a>
+                            <a href="#" class="category" data-category="networking">
+                                <i class="fas fa-network-wired"></i> Networking
+                                <span class="count">4</span>
+                            </a>
+                            <a href="#" class="category" data-category="career">
+                                <i class="fas fa-briefcase"></i> Career Development
+                                <span class="count">3</span>
+                            </a>
+                            <a href="#" class="category" data-category="reunion">
+                                <i class="fas fa-users"></i> Reunions
+                                <span class="count">2</span>
+                            </a>
+                            <a href="#" class="category" data-category="webinar">
+                                <i class="fas fa-desktop"></i> Webinars
+                                <span class="count">5</span>
+                            </a>
+                            <a href="#" class="category" data-category="social">
+                                <i class="fas fa-glass-cheers"></i> Social
+                                <span class="count">3</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="my-events">
+                        <h3>My Events</h3>
+                        <div class="event-list">
+                            <div class="event-item upcoming">
+                                <div class="event-date-small">
+                                    <span class="day">15</span>
+                                    <span class="month">Mar</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Annual Alumni Meet</h4>
+                                    <p>RSVP Confirmed</p>
+                                </div>
+                            </div>
+                            <div class="event-item upcoming">
+                                <div class="event-date-small">
+                                    <span class="day">20</span>
+                                    <span class="month">Feb</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Career Webinar</h4>
+                                    <p>Interested</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Events Grid -->
+                <main class="events-main">
+                    <div class="events-filters">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="upcoming">Upcoming Events</button>
+                            <button class="filter-tab" data-filter="past">Past Events</button>
+                            <button class="filter-tab" data-filter="my">My Events</button>
+                        </div>
+                        
+                        <div class="search-sort">
+                            <input type="text" placeholder="Search events..." class="form-control">
+                            <select class="form-control">
+                                <option>Sort by: Date</option>
+                                <option>Sort by: Popularity</option>
+                                <option>Sort by: Name</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="events-grid" id="events-container">
+                        <!-- Events will be loaded here -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Alumni<span class="logo-highlight">Connect</span></span>
+                    </div>
+                    <p>Connecting alumni worldwide since 2024</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="directory.html">Alumni Directory</a>
+                    <a href="events.html">Events Calendar</a>
+                    <a href="jobs.html">Job Board</a>
+                    <a href="dashboard.html">My Dashboard</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Mentorship Program</a>
+                    <a href="#">Career Services</a>
+                    <a href="#">Donate</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> alumni@university.edu</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AlumniConnect Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Create Event Modal -->
+    <div class="modal" id="create-event-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Event</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="event-form">
+                    <div class="form-group">
+                        <label for="event-title">Event Title</label>
+                        <input type="text" id="event-title" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Date</label>
+                            <input type="date" id="event-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-time">Time</label>
+                            <input type="time" id="event-time" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-type">Event Type</label>
+                        <select id="event-type" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="networking">Networking</option>
+                            <option value="career">Career Development</option>
+                            <option value="reunion">Reunion</option>
+                            <option value="webinar">Webinar</option>
+                            <option value="social">Social</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-location">Location</label>
+                        <input type="text" id="event-location" class="form-control" placeholder="Physical or virtual location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-description">Description</label>
+                        <textarea id="event-description" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Event</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

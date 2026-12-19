@@ -1,0 +1,17 @@
+{
+  "alumni": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "batch": "2018",
+      "degree": "Computer Science",
+      "company": "Google",
+      "position": "Senior Software Engineer",
+      "location": "San Francisco, CA",
+      "skills": ["JavaScript", "React", "Node.js", "AWS"],
+      "linkedin": "https://linkedin.com/in/johndoe",
+      "avatar": "https://ui-avatars.com/api/?name=John+Doe&background=4F46E5&color=fff"
+    }
+  ]
+}
